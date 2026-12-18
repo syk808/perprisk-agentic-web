@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Risk Policies · PerpRisk Desk</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="top-header">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>PerpRisk <span>Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Back to Desk</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Margin &amp; Leverage Limits</h2>
+        <p>Every simulated paper position enforces strict per-instrument leverage caps and maintenance margin ratios (MMR).</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Instrument</th>
+              <th>Max Leverage</th>
+              <th>Maintenance Margin</th>
+              <th>Taker Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>BTC-USD Perpetual (btc-perp)</td><td>20x</td><td>2.5%</td><td>4 bps</td></tr>
+            <tr><td>ETH-USD Perpetual (eth-perp)</td><td>15x</td><td>3.3%</td><td>4 bps</td></tr>
+            <tr><td>SOL-USD Perpetual (sol-perp)</td><td>10x</td><td>5.0%</td><td>5 bps</td></tr>
+            <tr><td>NVDA 0DTE Defined-Risk Collar (nvda-0dte-collar)</td><td>5x</td><td>10.0%</td><td>6 bps</td></tr>
+            <tr><td>Binary Prediction Markets (fed-cut-yes, eth-staking-etf-yes)</td><td>1x (Long YES only)</td><td>100.0%</td><td>2 bps</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Simulated Paper Execution &amp; Close Fees</h2>
+        <p>
+          Collateral per simulated paper ticket must be between $50 and $250,000, with at most 12 active paper tickets in one browser session.
+          Cancelling an active paper ticket applies the instrument&apos;s deterministic taker fee (notional × takerFeeBps / 10,000) to model realistic execution drag.
+          Before cancelling, the execution specialist checks the ticket&apos;s exact current close fee and requires visitor confirmation.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Non-Custodial Scope &amp; Unsupported Operations</h2>
+        <p>
+          PerpRisk Desk is a 100% client-side Open Agentic Website. It NEVER connects to live exchange APIs, NEVER accepts real-money deposits or private keys, NEVER sends emails or on-chain transactions, and does NOT provide regulated financial, tax, or legal advice.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

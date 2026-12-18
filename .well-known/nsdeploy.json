@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "perprisk_desk",
+      "front_man": "perprisk_director",
+      "aliases": [
+        "perprisk_desk",
+        "perprisk_director"
+      ],
+      "url": "perprisk_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

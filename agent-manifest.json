@@ -1,0 +1,87 @@
+{
+  "brand": "PerpRisk Desk Assistant",
+  "networks": [
+    {
+      "name": "perprisk_desk",
+      "front_man": "perprisk_director",
+      "hocon": "./perprisk_desk.network.json",
+      "description": "Stress-test perpetual futures & 0DTE collar liquidation risks, compute fractional Kelly stakes for binary prediction markets, and manage confirmed simulated paper hedge tickets.",
+      "tags": [
+        "agentified-website",
+        "risk-management",
+        "derivatives",
+        "prediction-markets"
+      ],
+      "sample_queries": [
+        "What perpetual, options, and prediction market instruments does PerpRisk Desk support and what are their max leverage limits?",
+        "Stress-test a $5,000 long on btc-perp at 10x leverage: what is the liquidation price, 8-hour funding cost, and drawdown under a -10% and -20% shock?",
+        "If I believe FOMC 25bp Rate Cut (fed-cut-yes) has a 74% true probability and my bankroll is $10,000, what is the quarter-Kelly stake and expected profit?",
+        "Fill the paper hedge form for a $3,000 short on eth-perp at 5x leverage using funding-carry-neutral strategy.",
+        "Commit a simulated paper hedge ticket for $2,000 long on sol-perp at 4x leverage using liquidation-buffer-hedge under trader name Alex.",
+        "Can you execute a real $10,000 market order on Binance using my API key?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Self-contained open agentic risk desk; contacts no external partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "perprisk_desk",
+    "front_man": "perprisk_director",
+    "available": false,
+    "reason": "This is a static Open Agentic Website bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "perprisk_desk",
+        "front_man": "perprisk_director",
+        "aliases": [
+          "perprisk_desk",
+          "perprisk_director"
+        ],
+        "url": "perprisk_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "get_risk_policies",
+      "simulate_perp_stress",
+      "size_prediction_bet",
+      "fill_risk_ticket",
+      "look_up_ticket",
+      "commit_paper_hedge",
+      "cancel_paper_hedge"
+    ]
+  }
+}

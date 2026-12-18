@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PerpRisk Desk — Open Agentic Web derivatives, options, and prediction-market risk desk running client-side multi-agent networks in your browser.">
+    <title>PerpRisk Desk · Open Agentic Risk Studio</title>
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="top-header">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>PerpRisk <span>Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#instruments">Instruments</a>
+        <a href="#calculators">Stress &amp; Kelly</a>
+        <a href="#tickets">Paper Tickets</a>
+        <a href="policies.html">Risk Policies</a>
+        <a href="#assistant">Agent Desk</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Open Agentic Web MVP Profile 0.3 · Client-Side Multi-Agent Risk Desk</p>
+        <h1 id="welcome">Derivatives, Options &amp; Prediction Market Risk Desk.</h1>
+        <p id="about">
+          PerpRisk Desk publishes a portable Neuro SAN agent network (<code>perprisk_desk.network.json</code>) that runs directly in your browser using your chosen LLM router (Mozilla Otari or BYOK). Query live liquidation stress tests, binary Kelly sizing, and policy-checked simulated paper hedges with mandatory browser confirmation before any irreversible ticket commit or cancellation.
+        </p>
+        <p id="demo-note" class="note">
+          Paper-simulation notice: all risk tickets live locally in this browser tab until refresh. Zero real funds, zero exchange API keys, and zero live orders are ever executed.
+        </p>
+      </section>
+
+      <section id="instruments" class="card" aria-labelledby="instruments-heading">
+        <h2 id="instruments-heading">Supported Instruments &amp; Margin Schedules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Instrument</th>
+                <th>Category</th>
+                <th>Mark Price</th>
+                <th>Max Lev / MMR</th>
+                <th>8h Funding</th>
+                <th>Taker Fee</th>
+              </tr>
+            </thead>
+            <tbody id="instruments-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="calculators" class="two-col">
+        <section class="card" aria-labelledby="stress-heading">
+          <h2 id="stress-heading">Perpetual &amp; Collar Liquidation Stress</h2>
+          <form id="stress-form" novalidate>
+            <div class="field">
+              <label for="stress-instrument">Instrument</label>
+              <select id="stress-instrument"></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="stress-side">Side</label>
+                <select id="stress-side">
+                  <option value="long">Long</option>
+                  <option value="short">Short</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="stress-collateral">Collateral (USD)</label>
+                <input id="stress-collateral" type="number" value="2500" min="50" max="250000">
+              </div>
+              <div class="field">
+                <label for="stress-leverage">Leverage (x)</label>
+                <input id="stress-leverage" type="number" value="5" min="1" max="20">
+              </div>
+            </div>
+            <button type="submit" class="primary-btn">Run Stress Test</button>
+          </form>
+          <div id="stress-output" class="result-box"></div>
+        </section>
+
+        <section class="card" aria-labelledby="kelly-heading">
+          <h2 id="kelly-heading">Prediction Market Kelly Sizing</h2>
+          <form id="kelly-form" novalidate>
+            <div class="field">
+              <label for="kelly-instrument">Binary Contract</label>
+              <select id="kelly-instrument"></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="kelly-prob">Your True Prob (%)</label>
+                <input id="kelly-prob" type="number" value="72" min="1" max="99">
+              </div>
+              <div class="field">
+                <label for="kelly-bankroll">Bankroll (USD)</label>
+                <input id="kelly-bankroll" type="number" value="5000" min="50" max="250000">
+              </div>
+              <div class="field">
+                <label for="kelly-fraction">Kelly Fraction</label>
+                <input id="kelly-fraction" type="number" step="0.05" value="0.25" min="0.1" max="1.0">
+              </div>
+            </div>
+            <button type="submit" class="primary-btn">Compute Kelly Stake</button>
+          </form>
+          <div id="kelly-output" class="result-box"></div>
+        </section>
+      </div>
+
+      <div id="tickets" class="two-col">
+        <section class="card" aria-labelledby="ticket-heading">
+          <h2 id="ticket-heading">Paper Hedge Risk Ticket</h2>
+          <form id="ticket-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="ticket-instrument">Instrument</label>
+                <select id="ticket-instrument"></select>
+              </div>
+              <div class="field">
+                <label for="ticket-side">Side</label>
+                <select id="ticket-side">
+                  <option value="long">Long</option>
+                  <option value="short">Short</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="ticket-collateral">Collateral (USD)</label>
+                <input id="ticket-collateral" type="number" value="2500" min="50" max="250000">
+              </div>
+              <div class="field">
+                <label for="ticket-leverage">Leverage (x)</label>
+                <input id="ticket-leverage" type="number" value="5" min="1" max="20">
+              </div>
+              <div class="field">
+                <label for="ticket-strategy">Strategy</label>
+                <select id="ticket-strategy">
+                  <option value="liquidation-buffer-hedge">liquidation-buffer-hedge</option>
+                  <option value="funding-carry-neutral">funding-carry-neutral</option>
+                  <option value="tail-collar-protection">tail-collar-protection</option>
+                  <option value="kelly-event-sizing">kelly-event-sizing</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="ticket-trader">Trader Label</label>
+                <input id="ticket-trader" type="text" placeholder="e.g. Chen" maxlength="60">
+              </div>
+              <div class="field">
+                <label for="ticket-note">Risk Note (optional)</label>
+                <input id="ticket-note" type="text" placeholder="e.g. Hedge funding spike" maxlength="240">
+              </div>
+            </div>
+            <button type="submit" class="primary-btn">Commit Simulated Ticket</button>
+          </form>
+          <div id="ticket-output" class="result-box"></div>
+        </section>
+
+        <section class="card" aria-labelledby="manage-heading">
+          <h2 id="manage-heading">Active Paper Tickets &amp; Lookup</h2>
+          <form id="lookup-form" novalidate class="inline-form">
+            <input id="lookup-code" type="text" placeholder="Ticket code (e.g. PRD-8K2M)" maxlength="12" aria-label="Ticket code">
+            <input id="lookup-trader" type="text" placeholder="Trader label (e.g. Chen)" maxlength="60" aria-label="Trader label">
+            <button type="submit">Look Up</button>
+          </form>
+          <div id="lookup-output" class="result-box"></div>
+          <div class="table-wrap" style="margin-top: 12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Trader</th>
+                  <th>Position</th>
+                  <th>Collateral</th>
+                  <th>Close Fee</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tickets-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask PerpRisk Desk Agent Network</h2>
+        <p>
+          Two cooperating browser agents (<code>perprisk_director</code> + execution specialist <code>perprisk_execution</code>) compute stress tests, size prediction bets, draft tickets, and guide confirmed paper commits or cancellations.
+        </p>
+        <p class="assistant-note">
+          Your messages and this page&apos;s data go only to the LLM provider you configure below (Mozilla Otari or BYOK). You explicitly confirm every irreversible paper commit or cancellation before it runs.
+        </p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the desk directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

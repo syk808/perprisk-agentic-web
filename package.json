@@ -1,0 +1,11 @@
+{
+  "name": "perprisk-agentic-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PerpRisk Desk — Open Agentic Web MVP Profile 0.3 client-side multi-agent derivatives, options, and prediction-market risk studio.",
+  "scripts": {
+    "test": "node --test tests/agentified.test.mjs"
+  },
+  "license": "MIT"
+}
